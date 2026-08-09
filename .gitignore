@@ -1,0 +1,48 @@
+# OS & IDE
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Node & Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Build & Distribution
+dist/
+build/
+*.zip
+*.tar.gz
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Documentation (keep only essential README files)
+design_requirements.md
+survival_mode_architecture.md
+code_guidelines.md
+claude_haiku_prompt.md
+
+# Temporary files
+*.tmp
+.cache/
+temp/
+
+# OS generated files
+Thumbs.db
+*.pem

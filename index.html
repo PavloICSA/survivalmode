@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080d">
+    <meta name="description" content="Survival Mode - A compassionate PWA for grounding during mental health crises.">
+    <title>Survival Mode</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2306080d' width='192' height='192'/><circle cx='96' cy='96' r='60' fill='%23a5b4fc'/></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fira+Code:wght@400;500;600&family=Satoshi:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient text-slate-200 antialiased" style="background: radial-gradient(ellipse at 20% 50%, rgba(129, 140, 248, 0.15) 0%, rgba(6, 8, 13, 0) 50%), radial-gradient(ellipse at 80% 80%, rgba(72, 187, 120, 0.08) 0%, rgba(6, 8, 13, 0) 50%), linear-gradient(to bottom, #06080d, #0a0d14);">
+    <div id="app" class="min-h-screen flex flex-col">
+        
+        <!-- Energy Selection Screen -->
+        <div id="screen-energy" class="flex-1 flex items-center justify-center p-4">
+            <div class="w-full max-w-md">
+                <div class="mb-12">
+                    <h1 class="text-4xl font-light text-center text-slate-100 mb-3" style="font-family: 'Fraunces', serif;">Survival Mode</h1>
+                    <p class="text-center text-slate-400 text-sm" style="font-family: 'Satoshi', sans-serif;">You are safe here.</p>
+                </div>
+                
+                <div class="mb-8">
+                    <h2 class="text-center text-slate-300 text-base font-light mb-8 leading-relaxed" style="font-family: 'Satoshi', sans-serif;">How much energy do you have right now?</h2>
+                    
+                    <div class="space-y-4">
+                        <button onclick="app.selectEnergy(1)" class="w-full text-left p-6 rounded-3xl bg-slate-800/30 border border-slate-400/10 backdrop-blur-sm hover:border-indigo-400/30 hover:bg-slate-800/40 transition-all duration-300 focus:outline-none active:bg-slate-800/50 group">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold tracking-widest uppercase text-indigo-300/80 block mb-2" style="font-family: 'Fira Code', monospace;">Level 01</span>
+                                    <span class="text-lg text-slate-100 font-medium block" style="font-family: 'Satoshi', sans-serif;">Barely moving / Bedbound</span>
+                                </div>
+                                <span class="text-slate-400 group-hover:text-indigo-300/60 text-xl mt-1 transition-colors">→</span>
+                            </div>
+                        </button>
+                        
+                        <button onclick="app.selectEnergy(2)" class="w-full text-left p-6 rounded-3xl bg-slate-800/30 border border-slate-400/10 backdrop-blur-sm hover:border-indigo-400/30 hover:bg-slate-800/40 transition-all duration-300 focus:outline-none active:bg-slate-800/50 group">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold tracking-widest uppercase text-indigo-300/80 block mb-2" style="font-family: 'Fira Code', monospace;">Level 02</span>
+                                    <span class="text-lg text-slate-100 font-medium block" style="font-family: 'Satoshi', sans-serif;">Low energy / Cognitive fog</span>
+                                </div>
+                                <span class="text-slate-400 group-hover:text-indigo-300/60 text-xl mt-1 transition-colors">→</span>
+                            </div>
+                        </button>
+                        
+                        <button onclick="app.selectEnergy(3)" class="w-full text-left p-6 rounded-3xl bg-slate-800/30 border border-slate-400/10 backdrop-blur-sm hover:border-indigo-400/30 hover:bg-slate-800/40 transition-all duration-300 focus:outline-none active:bg-slate-800/50 group">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold tracking-widest uppercase text-indigo-300/80 block mb-2" style="font-family: 'Fira Code', monospace;">Level 03</span>
+                                    <span class="text-lg text-slate-100 font-medium block" style="font-family: 'Satoshi', sans-serif;">Functional but fragile</span>
+                                </div>
+                                <span class="text-slate-400 group-hover:text-indigo-300/60 text-xl mt-1 transition-colors">→</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="text-center text-xs text-slate-400 mt-12 px-4 leading-relaxed" style="font-family: 'Satoshi', sans-serif;">
+                    <p>There are no wrong answers. Pick whichever feels most accurate right now. You can change this anytime.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Screen -->
+        <div id="screen-dashboard" class="hidden flex-1 flex-col p-4 pb-20">
+            <div class="w-full max-w-xl mx-auto flex-1 flex flex-col">
+                <div class="flex items-center justify-between mb-8 mt-6">
+                    <div>
+                        <h1 class="text-2xl font-medium text-slate-100" style="font-family: 'Fraunces', serif;">Today's Focus</h1>
+                        <button onclick="app.resetEnergyLevel()" class="text-xs text-slate-400 hover:text-indigo-300/70 mt-1 transition-colors duration-200" style="font-family: 'Fira Code', monospace;">
+                            <span id="energy-level-text">Energy Level: 1</span>
+                            <span class="text-slate-600 ml-1">(click to change)</span>
+                        </button>
+                    </div>
+                    <button onclick="app.openSettings()" class="p-3 hover:bg-white/5 rounded-xl transition-all duration-200">
+                        <svg class="w-6 h-6 text-slate-400 hover:text-slate-300 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="mb-8 p-6 rounded-3xl bg-slate-700/20 border border-slate-400/10 backdrop-blur-sm">
+                    <p id="affirmation-text" class="text-center text-slate-200 text-lg leading-relaxed" style="font-family: 'Fraunces', serif;">You are safe here.</p>
+                </div>
+                
+                <div id="tasks-list" class="space-y-3 flex-1 mb-8">
+                    <!-- Задачи генерируются через JS -->
+                </div>
+                
+                <div class="mt-auto pt-6 border-t border-slate-600/20">
+                    <button onclick="app.enterPanicMode()" class="w-full py-4 rounded-3xl border border-rose-400/30 bg-rose-900/10 hover:bg-rose-900/20 hover:border-rose-400/50 text-rose-200 font-medium transition-all duration-300 group relative overflow-hidden shadow-lg shadow-rose-500/10 hover:shadow-rose-500/20" style="font-family: 'Satoshi', sans-serif;">
+                        <span class="relative z-10">Panic / SOS</span>
+                        <div class="absolute inset-0 bg-rose-500/0 group-hover:bg-rose-500/5 transition-colors"></div>
+                    </button>
+                    <p class="text-center text-xs text-slate-400 mt-3 px-4" style="font-family: 'Satoshi', sans-serif;">If you need to reach out immediately, this button is here for you.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Panic Mode Screen -->
+        <div id="screen-panic" class="hidden fixed inset-0 z-50 flex-col items-center justify-center p-4" style="background: linear-gradient(to bottom, #06080d, #0a0d14);">
+            <!-- Tab Navigation -->
+            <div class="w-full max-w-md mb-8 flex gap-2 justify-center">
+                <button onclick="app.switchPanicTab('breathing')" id="tab-breathing" class="px-6 py-2 rounded-xl bg-indigo-900/30 hover:bg-indigo-900/40 text-indigo-200 border border-indigo-400/30 hover:border-indigo-400/50 font-medium transition-all text-sm active-tab" style="font-family: 'Satoshi', sans-serif;">
+                    Breathing
+                </button>
+                <button onclick="app.switchPanicTab('grounding')" id="tab-grounding" class="px-6 py-2 rounded-xl bg-slate-700/30 hover:bg-slate-700/40 text-slate-400 border border-slate-400/10 hover:border-slate-400/20 font-medium transition-all text-sm" style="font-family: 'Satoshi', sans-serif;">
+                    Grounding
+                </button>
+            </div>
+            
+            <!-- Breathing Tab Content -->
+            <div id="panic-breathing-content" class="flex-1 flex flex-col items-center justify-center w-full">
+                <div class="breathing-circle-container mb-12">
+                    <svg class="breathing-circle-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                        <circle class="circle-background" cx="80" cy="80" r="76" />
+                        <circle class="circle-progress circle-progress-animating" cx="80" cy="80" r="76" />
+                    </svg>
+                    
+                    <div class="breathing-circle-text breathing-text-inhale" style="font-family: 'Fraunces', serif;">Inhale</div>
+                    <div class="breathing-circle-text breathing-text-hold" style="font-family: 'Fraunces', serif;">Hold</div>
+                    <div class="breathing-circle-text breathing-text-exhale" style="font-family: 'Fraunces', serif;">Exhale</div>
+                </div>
+                
+                <div class="text-center max-w-sm">
+                    <p class="text-slate-200 text-lg leading-relaxed" style="font-family: 'Satoshi', sans-serif;">You are safe. Your body knows how to do this. Focus on the circle. Breathe with it.</p>
+                </div>
+            </div>
+            
+            <!-- Grounding Tab Content -->
+            <div id="panic-grounding-content" class="hidden flex-1 flex flex-col items-center justify-center w-full max-w-md">
+                <!-- Grounding Progress -->
+                <div class="w-full mb-8">
+                    <div class="flex gap-1.5 justify-center">
+                        <div id="grounding-step-1" class="w-2 h-2 rounded-full bg-indigo-400/40 transition-all"></div>
+                        <div id="grounding-step-2" class="w-2 h-2 rounded-full bg-indigo-400/40 transition-all"></div>
+                        <div id="grounding-step-3" class="w-2 h-2 rounded-full bg-indigo-400/40 transition-all"></div>
+                        <div id="grounding-step-4" class="w-2 h-2 rounded-full bg-indigo-400/40 transition-all"></div>
+                        <div id="grounding-step-5" class="w-2 h-2 rounded-full bg-indigo-400/40 transition-all"></div>
+                    </div>
+                </div>
+                
+                <!-- Grounding Content -->
+                <div class="text-center mb-12 flex-1 flex flex-col justify-center">
+                    <div id="grounding-title" class="text-4xl font-light text-slate-100 mb-6" style="font-family: 'Fraunces', serif;">
+                        Find 5 things you can see
+                    </div>
+                    <div id="grounding-description" class="text-base text-slate-300 leading-relaxed" style="font-family: 'Satoshi', sans-serif;">
+                        Look around you slowly. Notice colors, shapes, textures. There is no rush.
+                    </div>
+                </div>
+                
+                <!-- Completion Message (hidden) -->
+                <div id="grounding-complete" class="hidden text-center mb-12 flex-1 flex flex-col justify-center">
+                    <div class="text-4xl font-light text-emerald-300 mb-6" style="font-family: 'Fraunces', serif;">
+                        You are here.<br>You are safe.
+                    </div>
+                    <div class="text-base text-slate-300 leading-relaxed" style="font-family: 'Satoshi', sans-serif;">
+                        You made it through. That took courage.
+                    </div>
+                </div>
+            </div>
+            
+           <!-- Bottom Controls -->
+<div class="w-full max-w-md space-y-3">
+    <!-- Breathing Mode Controls -->
+    <div id="breathing-controls" class="space-y-3">
+        <button onclick="app.triggerSOS()" 
+                class="w-full py-3.5 rounded-3xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 font-medium active:scale-[0.98] transition-all duration-200" 
+                style="font-family: 'Satoshi', sans-serif;">
+            Send SOS
+        </button>
+        
+        <!-- КНОПКА БЕЗ РАМОК И ФОНА -->
+        <button onclick="app.exitPanicMode()" 
+                class="w-full py-3 text-slate-400 hover:text-slate-200 font-medium transition-colors duration-200 cursor-pointer" 
+                style="font-family: 'Satoshi', sans-serif; background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important;">
+            Back to Tasks
+        </button>
+    </div>
+    
+    <!-- Grounding Mode Controls -->
+    <div id="grounding-controls" class="hidden space-y-3 pt-2">
+        <button id="grounding-next-btn" onclick="app.nextGroundingStep()" 
+                class="w-full py-4 rounded-3xl bg-indigo-500/80 hover:bg-indigo-500 text-white font-medium shadow-lg shadow-indigo-500/20 active:scale-[0.98] transition-all duration-200" 
+                style="font-family: 'Satoshi', sans-serif;">
+            Done — Next Step
+        </button>
+
+        <button onclick="app.triggerSOS()" 
+                class="w-full py-3.5 rounded-3xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 font-medium active:scale-[0.98] transition-all duration-200" 
+                style="font-family: 'Satoshi', sans-serif;">
+            Send SOS
+        </button>
+
+        <!-- КНОПКА БЕЗ РАМОК И ФОНА -->
+        <button onclick="app.exitPanicMode()" 
+                class="w-full py-3 text-slate-400 hover:text-slate-200 font-medium transition-colors duration-200 cursor-pointer" 
+                style="font-family: 'Satoshi', sans-serif; background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important;">
+            Back to Tasks
+        </button>
+    </div>
+</div>
+            </div>
+        </div>
+        
+        <!-- Settings Modal -->
+        <div id="screen-settings" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
+            <!-- Modal Card -->
+            <div class="bg-slate-800/70 rounded-3xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden border border-slate-400/15 shadow-2xl backdrop-blur-xl">
+                
+                <!-- Header (flex-shrink-0 = doesn't scroll) -->
+                <div class="flex-shrink-0 p-6 border-b border-slate-600/30 bg-slate-800/70">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xl font-medium text-slate-100" style="font-family: 'Fraunces', serif;">Settings</h2>
+                        <button onclick="app.closeSettings()" class="p-2 hover:bg-slate-700/50 rounded-lg transition-all duration-200">
+                            <svg class="w-6 h-6 text-slate-400 hover:text-slate-300 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Settings Body (flex-1 = takes remaining space, overflow-y-auto = scrollable) -->
+                <div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scroll">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2" style="font-family: 'Satoshi', sans-serif;">Your Name</label>
+                            <input id="setting-name" type="text" onblur="app.saveSettingsFromInput()" placeholder="Enter your name" class="w-full px-4 py-3 rounded-2xl bg-slate-900/40 border border-slate-400/15 text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-400/40 backdrop-blur-sm transition-all" style="font-family: 'Satoshi', sans-serif;">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2" style="font-family: 'Satoshi', sans-serif;">Emergency Contact Number</label>
+                            <input id="setting-phone" type="tel" onblur="app.saveSettingsFromInput()" placeholder="+1 (555) 555-5555" class="w-full px-4 py-3 rounded-2xl bg-slate-900/40 border border-slate-400/15 text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-400/40 backdrop-blur-sm transition-all" style="font-family: 'Satoshi', sans-serif;">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2" style="font-family: 'Satoshi', sans-serif;">Crisis Helpline Number</label>
+                            <input id="setting-helpline" type="tel" onblur="app.saveSettingsFromInput()" placeholder="Call/text number (e.g., 988 Suicide & Crisis Lifeline)" class="w-full px-4 py-3 rounded-2xl bg-slate-900/40 border border-slate-400/15 text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-400/40 backdrop-blur-sm transition-all" style="font-family: 'Satoshi', sans-serif;">
+                            <p class="text-xs text-slate-400 mt-1" style="font-family: 'Satoshi', sans-serif;">For immediate professional help</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2" style="font-family: 'Satoshi', sans-serif;">SOS Message</label>
+                            <textarea id="setting-message" onblur="app.saveSettingsFromInput()" placeholder="What would you like to say in your SOS message?" class="w-full px-4 py-3 rounded-2xl bg-slate-900/40 border border-slate-400/15 text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-400/40 backdrop-blur-sm transition-all resize-none" rows="3" style="font-family: 'Satoshi', sans-serif;"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-3" style="font-family: 'Satoshi', sans-serif;">Quick Message Presets</label>
+                            <div class="space-y-2">
+                                <div>
+                                    <label class="text-xs text-slate-400 mb-1 block" style="font-family: 'Satoshi', sans-serif;">Preset 1</label>
+                                    <input id="setting-preset-1" type="text" onblur="app.saveSettingsFromInput()" placeholder="e.g., I need quiet support" class="w-full px-3 py-2 rounded-xl bg-slate-900/40 border border-slate-400/15 text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-400/40 backdrop-blur-sm transition-all text-sm" style="font-family: 'Satoshi', sans-serif;">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-400 mb-1 block" style="font-family: 'Satoshi', sans-serif;">Preset 2</label>
+                                    <input id="setting-preset-2" type="text" onblur="app.saveSettingsFromInput()" placeholder="e.g., I'm having a panic attack" class="w-full px-3 py-2 rounded-xl bg-slate-900/40 border border-slate-400/15 text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-400/40 backdrop-blur-sm transition-all text-sm" style="font-family: 'Satoshi', sans-serif;">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-400 mb-1 block" style="font-family: 'Satoshi', sans-serif;">Preset 3</label>
+                                    <input id="setting-preset-3" type="text" onblur="app.saveSettingsFromInput()" placeholder="e.g., Please call me back urgently" class="w-full px-3 py-2 rounded-xl bg-slate-900/40 border border-slate-400/15 text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-400/40 backdrop-blur-sm transition-all text-sm" style="font-family: 'Satoshi', sans-serif;">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-slate-600/30">
+                            <button onclick="app.callHelpline()" class="w-full py-3 rounded-2xl bg-rose-900/20 hover:bg-rose-900/30 text-rose-200 font-medium transition-all duration-200 border border-rose-400/20 hover:border-rose-400/30" style="font-family: 'Satoshi', sans-serif;">
+                                📞 Call Crisis Hotline Now
+                            </button>
+                            <p class="text-xs text-slate-400 mt-2 text-center" style="font-family: 'Satoshi', sans-serif;">Available 24/7 for immediate support</p>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-slate-600/30">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input id="setting-haptic" type="checkbox" onchange="app.saveSettingsFromInput()" class="w-5 h-5 rounded-lg bg-slate-900/40 border border-slate-400/15 text-indigo-400 focus:ring-indigo-400/30 cursor-pointer accent-indigo-400 transition-all">
+                                <span class="text-sm font-medium text-slate-300 group-hover:text-slate-200 transition-colors" style="font-family: 'Satoshi', sans-serif;">Enable Haptic Feedback</span>
+                            </label>
+                            <p class="text-xs text-slate-400 mt-2" style="font-family: 'Satoshi', sans-serif;">Feel gentle vibrations during breathing and interactions</p>
+                        </div>
+                        
+                        <div class="pt-6 border-t border-slate-600/30">
+                            <h3 class="text-sm font-semibold text-slate-200 mb-4" style="font-family: 'Satoshi', sans-serif;">My Custom Tasks</h3>
+                            
+                            <div class="space-y-3 mb-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-2" style="font-family: 'Satoshi', sans-serif;">Select Energy Level</label>
+                                    <select id="custom-task-level" class="w-full px-3 py-2 rounded-xl bg-slate-900/40 border border-slate-400/15 text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-400/40 transition-all" style="font-family: 'Satoshi', sans-serif;">
+                                        <option value="1">Level 1 - Barely moving / Bedbound</option>
+                                        <option value="2">Level 2 - Low energy / Cognitive fog</option>
+                                        <option value="3">Level 3 - Functional but fragile</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-2" style="font-family: 'Satoshi', sans-serif;">Add New Task</label>
+                                    <div class="flex gap-2">
+                                        <input 
+                                            id="custom-task-input" 
+                                            type="text" 
+                                            placeholder="Enter task description..." 
+                                            class="flex-1 px-3 py-2 rounded-xl bg-slate-900/40 border border-slate-400/15 text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-400/40 backdrop-blur-sm transition-all text-sm"
+                                            style="font-family: 'Satoshi', sans-serif;"
+                                            onkeypress="if(event.key==='Enter') app.addCustomTask()"
+                                        >
+                                        <button onclick="app.addCustomTask()" class="px-4 py-2 rounded-xl bg-indigo-900/30 hover:bg-indigo-900/40 text-indigo-200 border border-indigo-400/20 hover:border-indigo-400/40 font-medium transition-all text-sm" style="font-family: 'Satoshi', sans-serif;">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="custom-tasks-list" class="p-3 rounded-2xl bg-slate-900/20 border border-slate-400/10 max-h-48 custom-scroll">
+                                <!-- Custom tasks rendered here -->
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-slate-600/30">
+                            <button onclick="app.resetEnergyLevel()" class="w-full py-3 rounded-2xl bg-slate-700/40 hover:bg-slate-700/60 text-slate-200 font-medium transition-all duration-200 border border-slate-400/10 hover:border-slate-400/20" style="font-family: 'Satoshi', sans-serif;">
+                                Change Energy Level
+                            </button>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-slate-600/30 pb-4">
+                            <button onclick="app.resetAllData()" class="w-full py-3 rounded-2xl bg-rose-900/15 hover:bg-rose-900/25 text-rose-200 font-medium transition-all duration-200 border border-rose-400/15 hover:border-rose-400/25" style="font-family: 'Satoshi', sans-serif;">
+                                Reset All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal System -->
+    <div id="modal-system" class="hidden fixed inset-0 z-[9999]">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="window.modal.close(false)"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-slate-800/70 rounded-3xl border border-slate-400/15 shadow-2xl max-w-md w-full backdrop-blur-xl" onclick="event.stopPropagation()">
+                <div class="px-6 py-5 border-b border-slate-600/30">
+                    <h3 id="modal-title" class="text-lg font-medium text-slate-100" style="font-family: 'Fraunces', serif;"></h3>
+                </div>
+                <div id="modal-message" class="px-6 py-5 text-slate-200 text-base leading-relaxed" style="font-family: 'Satoshi', sans-serif;"></div>
+                <div class="px-6 py-4 border-t border-slate-600/30 flex gap-3 justify-end">
+                    <button id="modal-cancel-btn" onclick="window.modal.close(false)" class="px-4 py-2 rounded-xl bg-slate-700/40 text-slate-200 font-medium hover:bg-slate-700/60 transition-colors duration-200 cursor-pointer border border-slate-400/10 hover:border-slate-400/20" style="font-family: 'Satoshi', sans-serif;">Cancel</button>
+                    <button id="modal-confirm-btn" onclick="window.modal.close(true)" class="px-4 py-2 rounded-xl font-medium cursor-pointer" style="font-family: 'Satoshi', sans-serif;"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Наш чистый JS -->
+    <script src="app.js?v=4.0"></script>
+</body>
+</html>
